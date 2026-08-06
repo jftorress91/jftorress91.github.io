@@ -27,6 +27,7 @@
   --on-light-muted:#586E86;
   --amber:#E8913C;
   --signal:#59A9D4;
+  --amber-soft:#FDF6ED;
 
   --display:'Archivo', system-ui, sans-serif;
   --body:'Open Sans', system-ui, sans-serif;
@@ -165,105 +166,84 @@ h1 .accent{color:var(--amber)}
   color:#A05B18;border:1px solid #D9C0A2;padding:.2rem .55rem;border-radius:2px;
 }
 
-/* flow diagram and the text below it share one grid, so each
-   column of text sits flush with the box above it */
-.flow,.case-body{
-  display:grid;
-  grid-template-columns:1fr 2.75rem 1fr 2.75rem 1fr;
-  gap:0;
+/* project card, structure from the design pass */
+.project-card{
+  background:#fff;
+  border:1px solid #D1DCE5;
+  border-radius:8px;
+  margin-top:2.5rem;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(19,34,52,.04);
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.flow{margin:0;font-family:var(--mono)}
-.case-body>*:nth-child(1){grid-column:1}
-.case-body>*:nth-child(2){grid-column:3}
-.case-body>*:nth-child(3){grid-column:5}
-.node{
-  background:#fff;border:1px solid #C3D0DC;
-  padding:.9rem 1rem;min-width:0;
-  display:flex;flex-direction:column;justify-content:center;
-  position:relative;isolation:isolate;
-  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+.project-card:hover{
+  border-color:#A3B5C7;
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(19,34,52,.08);
 }
-.node::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),
-             rgba(232,145,60,.16), transparent 62%);
-  opacity:0;transition:opacity .3s ease;pointer-events:none;
+.card-header{
+  background:#F7FAFC;
+  padding:1.5rem 2rem;
+  border-bottom:1px solid #E1E8EF;
+  display:flex;flex-direction:column;gap:.75rem;
 }
-.node:hover{
-  transform:translateY(-4px);
-  border-color:var(--amber);
-  box-shadow:0 10px 24px rgba(19,34,52,.16);
+.card-title-group h3{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.2rem,1.1rem + .4vw,1.45rem);
+  margin:0 0 .35rem;letter-spacing:-.01em;
 }
-.node:hover::before{opacity:1}
-.node .role{
-  font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--on-light-muted);display:block;margin-bottom:.3rem;
-  transition:color .28s ease;
+.system-badge{
+  font-family:var(--mono);font-size:.73rem;
+  color:var(--on-light-muted);
+  display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;
 }
-.node:hover .role{color:#A05B18}
-.node .val{font-size:.9rem;color:var(--on-light);word-break:break-word}
-.node-built{background:var(--on-light);border-color:var(--on-light)}
-.node-built .role{color:var(--amber)}
-.node-built .val{color:#fff}
-.node-built::before{
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),
-             rgba(232,145,60,.26), transparent 62%);
+.system-badge strong{color:var(--on-light);font-weight:500}
+.case-tag{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#A05B18;border:1px solid #D9C0A2;padding:.2rem .55rem;border-radius:2px;
+  white-space:nowrap;
 }
-.node-built:hover{box-shadow:0 10px 28px rgba(19,34,52,.34)}
-.node{border-bottom-width:0}
-.case-body>*{min-height:0}
-.node-built:hover .role{color:#F6B06B}
-.arrow{
-  display:flex;align-items:center;justify-content:center;
-  color:#8FA6BC;font-size:.95rem;
-  transition:color .3s ease, transform .3s ease;
+.card-body{
+  padding:2rem;
+  display:grid;grid-template-columns:1fr;gap:2rem;
 }
-.flow:hover .arrow{color:var(--amber);transform:scale(1.25)}
+.section-label{
+  font-family:var(--mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--on-light-muted);margin:0 0 .5rem;
+}
+.card-body p{margin:0;font-size:.95rem}
+.built-box{
+  background:var(--amber-soft);
+  border-left:3px solid var(--amber);
+  padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin-top:1.25rem;
+}
+.built-box h5{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#A05B18;margin:0 0 .3rem;
+}
+.built-box p{margin:0;font-weight:500;font-size:.95rem;color:var(--on-light)}
+.approach-list{margin:0;padding-left:1.1rem;font-size:.95rem}
+.approach-list li{margin-bottom:.5rem}
+.approach-list li:last-child{margin-bottom:0}
+.approach-list li::marker{color:var(--amber)}
+.card-footer-result{
+  background:var(--paper-2);
+  border-top:1px solid #D1DCE5;
+  padding:1.25rem 2rem;
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.result-icon{color:var(--amber);font-weight:700;font-size:1.1rem;line-height:1;margin-top:.15rem}
+.result-text{margin:0;font-size:.92rem;color:var(--on-light)}
+.result-text strong{font-weight:600}
+@media (min-width:900px){
+  .card-header{flex-direction:row;align-items:center;justify-content:space-between}
+  .card-body{grid-template-columns:1fr 1.2fr}
+}
 @media (prefers-reduced-motion:reduce){
-  .node,.node::before,.node .role,.arrow{transition:none}
-  .node:hover{transform:none;box-shadow:none}
-  .flow:hover .arrow{transform:none}
+  .project-card{transition:none}
+  .project-card:hover{transform:none;box-shadow:0 4px 20px rgba(19,34,52,.04)}
 }
-@media (max-width:900px){
-  .flow,.case-body{grid-template-columns:1fr;gap:.4rem}
-  .flow{margin-bottom:.4rem}
-  .case-body{gap:.4rem}
-  .node{border-bottom-width:1px}
-  .case-body>*{border-top:1px solid #C3D0DC}
-  .case-body>*:nth-child(1),
-  .case-body>*:nth-child(2),
-  .case-body>*:nth-child(3){grid-column:1}
-  .arrow{height:1.5rem;transform:rotate(90deg)}
-}
-
-.case-body>*{
-  background:#fff;border:1px solid #C3D0DC;border-top:0;
-  padding:1.15rem 1rem 1.25rem;
-  position:relative;isolation:isolate;
-  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-}
-.case-body>*::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),
-             rgba(232,145,60,.13), transparent 62%);
-  opacity:0;transition:opacity .3s ease;pointer-events:none;
-}
-.case-body>*:hover{
-  transform:translateY(-4px);
-  border-color:var(--amber);
-  box-shadow:0 10px 24px rgba(19,34,52,.14);
-}
-.case-body>*:hover::before{opacity:1}
-.case-body h4{
-  font-family:var(--mono);font-size:.72rem;font-weight:500;
-  letter-spacing:.11em;text-transform:uppercase;
-  color:var(--on-light-muted);margin:0 0 .45rem;
-}
-.case-body p{margin:0;font-size:.95rem}
-.case-list{margin:0;padding-left:1.05rem;font-size:.95rem}
-.case-list li{margin-bottom:.5rem}
-.case-list li:last-child{margin-bottom:0}
-.case-list li::marker{color:var(--amber)}
 
 /* ---------- stack ---------- */
 .stack{background:var(--paper-2);color:var(--on-light);padding-block:clamp(3rem,7vh,4.5rem)}
@@ -399,26 +379,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
     <h2 data-es="Tres problemas y lo que construí para resolverlos.">Three problems and what I built for them.</h2>
     <p class="work-note" data-es="Nombres de clientes reservados. Cada entrada muestra los sistemas involucrados, lo que implementé y qué cambió.">Client names withheld. Each entry shows the systems involved, what I implemented, and what changed.</p>
 
-    <article class="case reveal">
-      <div class="case-head">
-        <h3 data-es="Dos sistemas, un solo registro de paciente">Two systems, one patient record</h3>
+    <article class="project-card reveal">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h3 data-es="Dos sistemas, un solo registro de paciente">Two systems, one patient record</h3>
+          <div class="system-badge" data-es="Arquitectura: <strong>Zoho One</strong> ⇄ <strong>API de Tebra</strong>">Architecture: <strong>Zoho One</strong> ⇄ <strong>Tebra API</strong></div>
+        </div>
         <span class="case-tag" data-es="Integración · Salud">Integration · Healthcare</span>
       </div>
-      <div class="flow">
-        <div class="node"><span class="role" data-es="Sistema">System</span><span class="val" data-es="Zoho One (CRM, Desk, Creator)">Zoho One (CRM, Desk, Creator)</span></div>
-        <div class="arrow">⇄</div>
-        <div class="node node-built"><span class="role" data-es="Lo que construí">What I built</span><span class="val" data-es="Funciones en Deluge y trabajos programados sobre la API de Tebra">Deluge functions + scheduled jobs on the Tebra API</span></div>
-        <div class="arrow">⇄</div>
-        <div class="node"><span class="role" data-es="Sistema">System</span><span class="val" data-es="Tebra: plataforma clínica y de gestión de consultorios">Tebra: clinical &amp; practice management</span></div>
-      </div>
-      <div class="case-body">
+      <div class="card-body">
         <div>
-          <h4 data-es="Problema">Problem</h4>
+          <h4 class="section-label" data-es="El problema">The problem</h4>
           <p data-es="Un consultorio de salud en Tennessee manejaba su operación clínica en Tebra, pero la plataforma no daba para mucho más. Se implementó Zoho One para cubrir todo lo que quedaba por fuera.">A healthcare practice in Tennessee ran its clinical operation on Tebra, but the platform could not stretch much further. Zoho One was implemented to cover everything outside the clinical side.</p>
+          <div class="built-box">
+            <h5 data-es="Lo que construí">What I built</h5>
+            <p data-es="Implementación de Zoho One, con funciones en Deluge y trabajos programados sobre la API de Tebra">Zoho One implementation plus Deluge functions and scheduled jobs on the Tebra API</p>
+          </div>
         </div>
         <div>
-          <h4 data-es="Enfoque">Approach</h4>
-          <ul class="case-list">
+          <h4 class="section-label" data-es="Enfoque técnico">Technical approach</h4>
+          <ul class="approach-list">
             <li data-es="Implementación de Zoho One como plataforma para toda la operación no clínica.">Zoho One implemented as the platform for the whole non-clinical operation.</li>
             <li data-es="Funciones en Deluge sobre la API de Tebra: un paciente creado en Zoho CRM se crea en Tebra.">Deluge functions on the Tebra API: a patient created in Zoho CRM is created in Tebra.</li>
             <li data-es="Trabajos programados en Deluge que traen de vuelta registros, citas y actualizaciones desde Tebra.">Scheduled Deluge jobs pulling registrations, appointments and record updates back from Tebra.</li>
@@ -426,33 +406,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
             <li data-es="Generación de documentos automatizada a partir de los registros sincronizados.">Document generation automated off the synced records.</li>
           </ul>
         </div>
-        <div>
-          <h4 data-es="Resultado">Result</h4>
-          <p data-es="Un solo registro de paciente en ambos sistemas, creado una vez. El equipo ve citas y actualizaciones clínicas en CRM sin abrir Tebra, y el volumen de sesiones por clínico es un tablero y no un conteo manual.">One patient record across both systems, created once. The team sees appointments and clinical updates in CRM without opening Tebra, and session volume per clinician is a dashboard rather than a manual count.</p>
-        </div>
+      </div>
+      <div class="card-footer-result">
+        <span class="result-icon">✓</span>
+        <p class="result-text" data-es="<strong>Resultado:</strong> Un solo registro de paciente en ambos sistemas, creado una vez. El equipo ve citas y actualizaciones clínicas en CRM sin abrir Tebra, y el volumen de sesiones por clínico es un tablero y no un conteo manual."><strong>Result:</strong> One patient record across both systems, created once. The team sees appointments and clinical updates in CRM without opening Tebra, and session volume per clinician is a dashboard rather than a manual count.</p>
       </div>
     </article>
 
-    <article class="case reveal">
-      <div class="case-head">
-        <h3 data-es="Despachar un técnico y cerrar el costo del servicio">Dispatching a technician and closing out the job cost</h3>
+    <article class="project-card reveal">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h3 data-es="Despachar un técnico y cerrar el costo del servicio">Dispatching a technician and closing out the job cost</h3>
+          <div class="system-badge" data-es="Arquitectura: <strong>Zoho Desk</strong> → <strong>CRM + Google Distance Matrix</strong> → <strong>Creator</strong>">Architecture: <strong>Zoho Desk</strong> → <strong>CRM + Google Distance Matrix</strong> → <strong>Creator</strong></div>
+        </div>
         <span class="case-tag" data-es="Widget · Desk · CRM · Creator">Widget · Desk · CRM · Creator</span>
       </div>
-      <div class="flow">
-        <div class="node"><span class="role" data-es="Disparador">Trigger</span><span class="val" data-es="El cliente abre un ticket en Zoho Desk">Customer raises a ticket in Zoho Desk</span></div>
-        <div class="arrow">→</div>
-        <div class="node node-built"><span class="role" data-es="Lo que construí">What I built</span><span class="val" data-es="Widget: equipos desde CRM, distancia y tarifas de viaje, partes y materiales">Widget: equipment from CRM, travel distance and rates, parts and materials</span></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="role" data-es="Resultado">Outcome</span><span class="val" data-es="Tabla de materiales actualizada y snippet de servicio en Creator">Materials table updated, service snippet rendered in Creator</span></div>
-      </div>
-      <div class="case-body">
+      <div class="card-body">
         <div>
-          <h4 data-es="Problema">Problem</h4>
+          <h4 class="section-label" data-es="El problema">The problem</h4>
           <p data-es="La empresa da servicio a equipos modulares de almacenamiento instalados en sitio. Despachar un técnico implicaba calcular a mano la distancia y la tarifa del viaje, y después reconstruir por separado qué partes y materiales se usaron para llegar al costo real del servicio.">The company services modular storage equipment installed at customer sites. Dispatching a technician meant working out travel distance and rate by hand, then reconstructing separately which parts and materials had been used to arrive at the real cost of the job.</p>
+          <div class="built-box">
+            <h5 data-es="Lo que construí">What I built</h5>
+            <p data-es="Un widget de Zoho Desk que cubre consulta de equipos, tarifas de viaje, captura de materiales y el snippet en Creator">A Zoho Desk widget covering equipment lookup, travel rates, materials capture and the Creator snippet</p>
+          </div>
         </div>
         <div>
-          <h4 data-es="Enfoque">Approach</h4>
-          <ul class="case-list">
+          <h4 class="section-label" data-es="Enfoque técnico">Technical approach</h4>
+          <ul class="approach-list">
             <li data-es="Un widget dentro del ticket de Zoho Desk, construido sobre el widget SDK con JavaScript.">A widget inside the Zoho Desk ticket, built on the widget SDK with JavaScript.</li>
             <li data-es="Lee desde Zoho CRM los equipos instalados del cliente, para que el técnico escoja de registros reales.">Reads the customer's installed equipment from Zoho CRM, so the technician picks from real records.</li>
             <li data-es="La API Distance Matrix de Google mide de la sede a la dirección de servicio, y la distancia resuelve la tarifa del viaje.">Google Distance Matrix API measures headquarters to the service address, and the distance resolves the travel rate.</li>
@@ -461,42 +441,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
             <li data-es="Y genera el snippet en Zoho Creator con el desglose completo del servicio.">And it renders the snippet in Zoho Creator with the full breakdown of the job.</li>
           </ul>
         </div>
-        <div>
-          <h4 data-es="Resultado">Result</h4>
-          <p data-es="El despacho y el costo quedan cerrados desde el mismo ticket: viaje, materiales y total, calculados igual todas las veces y sin rehacer las cuentas después.">Dispatch and cost close out from the ticket itself: travel, materials and total, calculated the same way every time and with no reconstruction afterwards.</p>
-        </div>
+      </div>
+      <div class="card-footer-result">
+        <span class="result-icon">✓</span>
+        <p class="result-text" data-es="<strong>Resultado:</strong> El despacho y el costo quedan cerrados desde el mismo ticket: viaje, materiales y total, calculados igual todas las veces y sin rehacer las cuentas después."><strong>Result:</strong> Dispatch and cost close out from the ticket itself: travel, materials and total, calculated the same way every time and with no reconstruction afterwards.</p>
       </div>
     </article>
 
-    <article class="case reveal">
-      <div class="case-head">
-        <h3 data-es="Vender a los clientes según lo que ya compraron">Selling to customers based on what they already bought</h3>
+    <article class="project-card reveal">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h3 data-es="Vender a los clientes según lo que ya compraron">Selling to customers based on what they already bought</h3>
+          <div class="system-badge" data-es="Arquitectura: <strong>ERP del cliente</strong> → <strong>DataPrep + React/Python en AWS</strong> → <strong>Campaigns</strong>">Architecture: <strong>Client ERP</strong> → <strong>DataPrep + React/Python on AWS</strong> → <strong>Campaigns</strong></div>
+        </div>
         <span class="case-tag" data-es="Pipeline de datos · Widget">Data pipeline · Widget</span>
       </div>
-      <div class="flow">
-        <div class="node"><span class="role" data-es="Origen">Source</span><span class="val" data-es="ERP del cliente: clientes, órdenes de compra y venta, facturas, inventario">Client ERP: customers, POs, SOs, invoices, inventory</span></div>
-        <div class="arrow">→</div>
-        <div class="node node-built"><span class="role" data-es="Lo que construí">What I built</span><span class="val" data-es="Pipelines en DataPrep y widget en React con lógica en Python sobre AWS">DataPrep pipelines + React widget with Python logic on AWS</span></div>
-        <div class="arrow">→</div>
-        <div class="node"><span class="role" data-es="Destino">Destination</span><span class="val" data-es="Zoho Campaigns: correo segmentado">Zoho Campaigns: targeted email</span></div>
-      </div>
-      <div class="case-body">
+      <div class="card-body">
         <div>
-          <h4 data-es="Problema">Problem</h4>
-          <p data-es="Una empresa en Estados Unidos guardaba toda su historia comercial en su ERP: cada cliente, orden de compra, orden de venta, factura y movimiento de inventario. Nada de eso era alcanzable desde Zoho, así que marketing solo podía mandar el mismo correo a todos. Nadie podía segmentar por lo que el cliente realmente había comprado.">A US company kept its commercial history in its ERP: every customer, purchase order, sales order, invoice and stock movement. None of it was reachable from Zoho, so marketing could only send the same email to everyone. Nobody could target customers by what they had actually bought.</p>
+          <h4 class="section-label" data-es="El problema">The problem</h4>
+          <p data-es="Una empresa en Estados Unidos guardaba toda su historia comercial en su ERP: cada cliente, orden de compra, orden de venta, factura y movimiento de inventario. Nada de eso era alcanzable desde Zoho, así que marketing solo podía mandar el mismo correo a todos.">A US company kept its commercial history in its ERP: every customer, purchase order, sales order, invoice and stock movement. None of it was reachable from Zoho, so marketing could only send the same email to everyone.</p>
+          <div class="built-box">
+            <h5 data-es="Lo que construí">What I built</h5>
+            <p data-es="Pipelines en DataPrep y un widget en React con su lógica en Python sobre AWS">DataPrep pipelines and a React widget with its logic written in Python on AWS</p>
+          </div>
         </div>
         <div>
-          <h4 data-es="Enfoque">Approach</h4>
-          <ul class="case-list">
+          <h4 class="section-label" data-es="Enfoque técnico">Technical approach</h4>
+          <ul class="approach-list">
             <li data-es="Pipelines en DataPrep que traen clientes, órdenes de compra y venta, facturas e inventario desde el ERP, limpiados en el camino.">DataPrep pipelines pulling customers, POs, SOs, invoices and inventory from the ERP, cleaned on the way in.</li>
             <li data-es="Un widget de Zoho construido en React, con su lógica en Python corriendo sobre AWS, que arma audiencias a partir de ese historial de compra.">A Zoho widget built in React, with its logic written in Python and running on AWS, building audiences from that purchase history.</li>
             <li data-es="Segmentos alimentados a Zoho Campaigns, para que los correos correspondan a lo que el cliente ya tiene.">Segments fed into Zoho Campaigns, so emails match what a customer already owns.</li>
           </ul>
         </div>
-        <div>
-          <h4 data-es="Resultado">Result</h4>
-          <p data-es="Campañas guiadas por datos reales de compra en vez de una sola lista para todos: el cliente puede escribirle a quienes compraron un producto específico, y solo a ellos.">Campaigns driven by real purchase data instead of one list for everyone: the client can email the people who bought a specific item, and only them.</p>
-        </div>
+      </div>
+      <div class="card-footer-result">
+        <span class="result-icon">✓</span>
+        <p class="result-text" data-es="<strong>Resultado:</strong> Campañas guiadas por datos reales de compra en vez de una sola lista para todos: el cliente puede escribirle a quienes compraron un producto específico, y solo a ellos."><strong>Result:</strong> Campaigns driven by real purchase data instead of one list for everyone: the client can email the people who bought a specific item, and only them.</p>
       </div>
     </article>
   </div>
@@ -604,9 +584,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-
 
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var groups = document.querySelectorAll('.cap-grid, .flow, .case-body');
+  var groups = document.querySelectorAll('.cap-grid');
   groups.forEach(function (group) {
-    var items = group.querySelectorAll('.cap, .node, .case-body > div');
+    var items = group.querySelectorAll('.cap');
     group.addEventListener('pointermove', function (ev) {
       for (var i = 0; i < items.length; i++) {
         var r = items[i].getBoundingClientRect();
